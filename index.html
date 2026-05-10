@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0a0a0a">
+    <meta name="description" content="AI-powered LED TV Panel Repair Assistant - Diagnose and fix your TV issues">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="TV Repair">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    <title>TV Repair Assistant - AI Panel Diagnosis</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">📺</div>
+            <h1 class="title">TV Repair Assistant</h1>
+            <div class="status-badge" id="statusBadge">
+                <span class="status-dot"></span>
+                <span id="statusText">Checking...</span>
+            </div>
+        </div>
+
+        <!-- Main Card -->
+        <div class="card">
+            <div class="card-header">
+                <span class="card-icon">🔧</span>
+                <h2>Diagnose Your TV</h2>
+            </div>
+            
+            <div class="input-group">
+                <label class="input-label">
+                    <span class="label-icon">📺</span>
+                    TV Model Number
+                </label>
+                <input type="text" id="tvModel" class="input-field" 
+                       placeholder="e.g., Samsung UN55NU6900, LG OLED55C9" 
+                       autocomplete="off">
+                <div class="suggestions" id="modelSuggestions"></div>
+            </div>
+
+            <div class="input-group">
+                <label class="input-label">
+                    <span class="label-icon">📝</span>
+                    Symptoms Description
+                </label>
+                <textarea id="symptoms" class="input-field textarea" 
+                          placeholder="Describe the problem in detail...&#10;&#10;Examples:&#10;• Vertical colored lines on left side&#10;• Screen turns on for 2 seconds then goes black&#10;• Half of screen is darker than the other half&#10;• Flickering image when TV is cold"
+                          rows="5"></textarea>
+            </div>
+
+            <!-- Common Symptoms Quick Select -->
+            <div class="quick-symptoms">
+                <label class="input-label">Common Issues:</label>
+                <div class="symptom-chips" id="symptomChips">
+                    <span class="chip" data-symptom="vertical lines">📊 Vertical Lines</span>
+                    <span class="chip" data-symptom="horizontal lines">📏 Horizontal Lines</span>
+                    <span class="chip" data-symptom="no backlight">💡 No Backlight</span>
+                    <span class="chip" data-symptom="half screen dark">🌓 Half Screen Dark</span>
+                    <span class="chip" data-symptom="flickering">⚡ Flickering</span>
+                    <span class="chip" data-symptom="no power">🔌 No Power</span>
+                    <span class="chip" data-symptom="red tint">🔴 Red Tint</span>
+                    <span class="chip" data-symptom="ghosting">👻 Ghosting/Double Image</span>
+                </div>
+            </div>
+
+            <!-- Camera Section -->
+            <div class="camera-section">
+                <button class="btn btn-secondary" id="cameraBtn">
+                    📷 Take Photo of Defect
+                </button>
+                <div class="image-preview" id="imagePreview" style="display: none;">
+                    <img id="previewImg" class="preview-image" alt="TV defect photo">
+                    <button class="btn-remove" id="removeImageBtn">✖ Remove</button>
+                </div>
+                <p class="helper-text">Optional: Take a clear photo of the TV screen showing the issue</p>
+            </div>
+
+            <!-- Diagnose Button -->
+            <button class="btn btn-primary" id="diagnoseBtn">
+                <span class="btn-icon">🔍</span>
+                Diagnose TV Issue
+            </button>
+        </div>
+
+        <!-- Loading Indicator -->
+        <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+            <div class="loading-spinner"></div>
+            <p class="loading-text">Analyzing your TV issue...</p>
+            <p class="loading-subtext">Using AI to find the best solution</p>
+        </div>
+
+        <!-- Result Card -->
+        <div class="result-card" id="resultCard" style="display: none;">
+            <div class="result-header">
+                <span class="result-icon">📋</span>
+                <h3>Diagnosis & Repair Guide</h3>
+                <button class="btn-copy" id="copyBtn" title="Copy to clipboard">📋</button>
+            </div>
+            <div class="result-content" id="resultContent"></div>
+            <div class="feedback-section">
+                <p class="feedback-label">Was this diagnosis helpful?</p>
+                <div class="feedback-buttons">
+                    <button class="feedback-btn yes" data-helpful="true">👍 Yes</button>
+                    <button class="feedback-btn no" data-helpful="false">👎 No</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- History Section -->
+        <div class="history-section" id="historySection">
+            <div class="history-header">
+                <span class="history-icon">🕐</span>
+                <h3>Recent Repairs</h3>
+                <button class="btn-clear" id="clearHistoryBtn">Clear All</button>
+            </div>
+            <div class="history-list" id="historyList">
+                <div class="empty-history">No repair history yet. Diagnose a TV to get started.</div>
+            </div>
+        </div>
+
+        <!-- Safety Warning Footer -->
+        <div class="safety-footer">
+            <div class="safety-icon">⚠️</div>
+            <div class="safety-text">
+                <strong>SAFETY WARNING:</strong> TV power supplies contain lethal voltages (400V+). 
+                Always unplug and discharge capacitors before servicing. If unsure, consult a professional.
+            </div>
+        </div>
+    </div>
+
+    <!-- Offline Support Notification -->
+    <div class="offline-notification" id="offlineNotification" style="display: none;">
+        <span>📡</span>
+        <span>You're offline - using local repair database</span>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
